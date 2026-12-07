@@ -1,3 +1,4 @@
+import { orgValidationMessage } from './org-error';
 import * as core from '@actions/core';
 import * as exec from '@actions/exec';
 import {
@@ -194,8 +195,7 @@ async function run() {
         try {
             await applicationsClient.listApplications(organization);
         } catch (orgError) {
-            const errorMessage = orgError instanceof Error ? orgError.message : 'Unknown error';
-            core.setFailed(`Organization '${organization}' does not exist or is not accessible: ${errorMessage}`);
+            core.setFailed(orgValidationMessage(organization, orgError));
             return;
         }
 
