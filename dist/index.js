@@ -60316,13 +60316,16 @@ var __webpack_exports__ = {};
 
 ;// CONCATENATED MODULE: ./src/org-error.ts
 /**
- * The message for a failed organization check. Only 403 and 404 mean the organization is missing
- * or the key cannot see it; anything else (a 5xx, a throttle, a network error) means the API
+ * The message for a failed organization check. 401 means the key was rejected; 403 and 404 mean
+ * the organization is missing or the key cannot see it; anything else (a 5xx, a throttle, a network error) means the API
  * could not answer, and saying "does not exist" there sends people to check the wrong thing.
  */
 function orgValidationMessage(organization, error) {
     const message = error instanceof Error ? error.message : 'Unknown error';
     const status = error?.response?.status;
+    if (status === 401) {
+        return `The Quant Cloud API rejected the API key while validating organization '${organization}': ${message}`;
+    }
     if (status === 403 || status === 404) {
         return `Organization '${organization}' does not exist or is not accessible: ${message}`;
     }

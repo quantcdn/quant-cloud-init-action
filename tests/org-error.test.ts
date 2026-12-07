@@ -34,3 +34,10 @@ test('a non-Error value has a fallback message', () => {
         "Could not reach the Quant Cloud API to validate organization 'acme': Unknown error",
     );
 });
+
+test('401 says the API key was rejected', () => {
+    assert.equal(
+        orgValidationMessage('acme', httpError(401)),
+        "The Quant Cloud API rejected the API key while validating organization 'acme': Request failed with status code 401",
+    );
+});
